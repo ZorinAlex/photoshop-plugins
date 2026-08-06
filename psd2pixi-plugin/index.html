@@ -1,0 +1,78 @@
+<style>
+  body {
+    margin: 0;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-sizing: border-box;
+    font-family: "Adobe Clean", sans-serif;
+  }
+  /* UXP не підтримує flex gap — відступи через margin */
+  sp-action-button {
+    width: 100%;
+  }
+  #btnDump { margin-bottom: 10px; flex-shrink: 0; }
+  .row {
+    display: flex;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+  }
+  .row sp-action-button { flex: 1 1 0; min-width: 0; }
+  .row sp-action-button:first-child { margin-right: 12px; }
+  #warns {
+    display: none;
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    border-radius: 3px;
+    background: rgba(230, 180, 34, 0.12);
+    border: 1px solid rgba(230, 180, 34, 0.45);
+  }
+  #warns .w {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #e6b422;
+    margin-bottom: 4px;
+  }
+  #out {
+    flex: 1;
+    min-height: 200px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.25);
+    color: #b6d7b9;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    border-radius: 3px;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre;
+    overflow-y: auto;
+    overflow-x: auto;
+    margin-bottom: 8px;
+  }
+  #out.empty { color: #777; white-space: normal; }
+  #status {
+    min-height: 14px;
+    font-size: 11px;
+    color: #999;
+  }
+  #status.warn { color: #e6b422; }
+  #status.err { color: #ec5b62; }
+</style>
+
+<sp-action-button id="btnDump">Dump layer style</sp-action-button>
+
+<div class="row">
+  <sp-action-button id="btnCopy" disabled>Copy</sp-action-button>
+  <sp-action-button id="btnSave" disabled>Save</sp-action-button>
+</div>
+
+<div id="warns"></div>
+
+<div id="out" class="empty">Select a text layer and click "Dump"</div>
+<div id="status"></div>
+
+<script src="main.js"></script>
